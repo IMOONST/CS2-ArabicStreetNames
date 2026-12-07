@@ -41,9 +41,13 @@ The game draws road and district names on the map with a text renderer that does
 	<Tag Value="Code Mod" />
 	<ExternalLink Type="github" Url="https://github.com/IMOONST/CS2-ArabicStreetNames" />
 	<ExternalLink Type="paypal" Url="https://paypal.me/MeshaalFayez" />
-	<ModVersion Value="1.0.0" />
+	<ModVersion Value="1.0.1" />
 	<GameVersion Value="1.6.*" />
 	<ChangeLog>
+1.0.1 - Game update
+
+- Rebuilt and checked for game version 1.6.4.
+
 1.0.0 - First release
 
 - Arabic road and district names on the map with connected letters and correct right-to-left order.

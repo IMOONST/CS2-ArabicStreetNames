@@ -33,8 +33,18 @@
 	</ItemGroup>
 	<!--Harmony patches the two calls that hand road and district names to the world label renderer. The game loads ONE 0Harmony for all mods (the first found), so ship the newest version other mods use (2.3.x adds API, e.g. HarmonyMethod from MethodInfo, that mods built on 2.3 need; it keeps 2.2 compatible)-->
 	<ItemGroup>
-		<PackageReference Include="Lib.Harmony" Version="2.3.3" />
+		<PackageReference Include="Lib.Harmony" Version="2.3.3" ExcludeAssets="runtime" GeneratePathProperty="true" />
 	</ItemGroup>
+	<!--The game's Burst step (since game 1.6.4) fails to read 0Harmony.dll in the build output ("Read out of bounds"), so Harmony is kept
+	    out of the output and copied into the mod folder after the post processor: the published mod still ships it.-->
+	<Target Name="HideHarmonyFromPostProcessor" AfterTargets="AfterBuild" BeforeTargets="ModPostProcessorConfig" Condition="'$(NeedBuild)'">
+		<ItemGroup>
+			<ReferencePath Remove="@(ReferencePath)" Condition="'%(Filename)' == '0Harmony'" />
+		</ItemGroup>
+	</Target>
+	<Target Name="DeployHarmony" AfterTargets="DeployWIP" Condition="'$(NeedBuild)'">
+		<Copy SourceFiles="$(PkgLib_Harmony)\lib\net48\0Harmony.dll" DestinationFolder="$(DeployDir)" />
+	</Target>
 	<!--The assembly version (shown on the Options page) is the ModVersion in PublishConfiguration.xml-->
 	<Target Name="VersionFromPublishConfiguration" BeforeTargets="GetAssemblyVersion">
 		<XmlPeek XmlInputPath="$(PublishConfigurationPath)" Query="/Publish/ModVersion/@Value">
