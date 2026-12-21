@@ -39,6 +39,7 @@ The game draws road and district names on the map with a text renderer that does
 	<Screenshot Value="Properties/Screenshot2.png" />
 	<Screenshot Value="Properties/Screenshot3.png" />
 	<Tag Value="Code Mod" />
+	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/arabic-street-names.1956267/" />
 	<ExternalLink Type="github" Url="https://github.com/IMOONST/CS2-ArabicStreetNames" />
 	<ExternalLink Type="paypal" Url="https://paypal.me/MeshaalFayez" />
 	<ModVersion Value="1.0.2" />
