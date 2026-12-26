@@ -43,6 +43,19 @@ namespace ArabicStreetNames.Text
             return result;
         }
 
+        /// <summary>
+        /// Whether the text is ready for such a renderer already. Names are written with plain letters; joined
+        /// shapes mean that the name has been shaped and put in visual order before.
+        /// Doing it again would turn the name round once more, together with the rich-text tags in it. The word signs from
+        /// U+FDF0 on (ﷲ ﷺ ﷼) do not count: people type them.
+        /// </summary>
+        public static bool IsReady(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return false;
+            foreach (var c in text) if ((c >= '\uFB50' && c < '\uFDF0') || (c >= '\uFE70' && c <= '\uFEFC')) return true;
+            return false;
+        }
+
         public static void ClearCache()
         {
             lock (s_Lock) s_Cache.Clear();

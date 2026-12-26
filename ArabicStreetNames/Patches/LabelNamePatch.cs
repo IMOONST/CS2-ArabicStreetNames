@@ -29,6 +29,7 @@ namespace ArabicStreetNames.Patches
         };
 
         private static int s_Replaced;
+        private static bool s_ToldReady;
 
         public static void Apply(Harmony harmony)
         {
@@ -69,6 +70,12 @@ namespace ArabicStreetNames.Patches
             var name = names.GetRenderedLabelName(entity);
             var settings = Mod.Settings;
             if (settings == null || !settings.Enabled || !ArabicBidi.ContainsRtl(name)) return name;
+            if (ArabicText.IsReady(name))
+            {
+                if (!s_ToldReady) Mod.Log.Info("The Arabic map labels are prepared already: left as they are");
+                s_ToldReady = true;
+                return name;
+            }
             try
             {
                 var visual = ArabicText.ForLeftToRightRenderer(name, LabelFont.FormsAvailable, settings.KeepDiacritics);
